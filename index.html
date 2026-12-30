@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Age Checker App - By George</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f0f0f0;
+            padding-top: 80px;
+        }
+
+        .box {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 30px;
+            font-size: 18px;
+            background-color: green;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Age Checker App</h2>
+        <p>Enter Your Name and Age</p>
+
+        <input type="text" id="userName" placeholder="Enter Your Name">
+        <input type="number" id="userAge" placeholder="Enter Your Age">
+
+        <br>
+        <button onclick="checkAge()">Check Age</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        alert("Welcome to Age Checker App!");
+
+        function checkAge() {
+
+            var name = document.getElementById("userName").value;
+
+
+            var age = document.getElementById("userAge").value;
+
+
+            if (name === "" || age === "") {
+                alert("Please Enter Your Name and Age!");
+                return;
+            }
+
+
+            var nextYearAge = Number(age) + 1;
+
+
+            var fullMessage = "Hello " + name + "! Next year you will be " + nextYearAge + " years old.";
+
+
+            if (age >= 18) {
+                document.getElementById("result").innerHTML = fullMessage + "<br> You are Eligible! ✅";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").innerHTML = fullMessage + "<br> Sorry, You are Not Eligible! ❌";
+                document.getElementById("result").style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
